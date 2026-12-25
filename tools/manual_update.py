@@ -286,13 +286,15 @@ def write_report(path: Path, context: dict) -> None:
 
 
 def git_push() -> None:
+    # origin은 GitHub(xgfox54/seoguipowelfare)임. 공공 GitLab이 2026-11-12부터 점검 중이라 2026-12-25에 바꿈. GitLab 주소는 원격 이름 gitlab에 남김.
+    # 이 PC에서 GitHub에 처음 올릴 때 GitHub 로그인 창이 한 번 뜸.
     for attempt in range(1, 4):
         result = run(["git", "push", "origin", "HEAD"], check=False)
         if result.returncode == 0:
             return
-        print(f"GitLab push 실패({attempt}/3), 60초 뒤 다시 시도합니다.", file=sys.stderr)
+        print(f"GitHub push 실패({attempt}/3), 60초 뒤 다시 시도합니다.", file=sys.stderr)
         time.sleep(60)
-    raise UpdateError("GitLab push가 3번 실패했습니다. 나중에 git push origin HEAD를 다시 실행하세요.")
+    raise UpdateError("GitHub push가 3번 실패했습니다. 나중에 git push origin HEAD를 다시 실행하세요.")
 
 
 def main() -> int:
